@@ -1,0 +1,21 @@
+workflows:
+  android-release:
+    name: JewelSort Android APK
+    max_build_duration: 60
+    environment:
+      flutter: 3.24.5
+      java: 17
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --release --no-shrink
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients:
+          - your-email@gmail.com   # ← change this to your email
+        notify:
+          success: true
+          failure: true
